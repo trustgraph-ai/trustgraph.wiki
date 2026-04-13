@@ -2,6 +2,13 @@
 
 Some ideas for new contributors to TrustGraph...
 
+## Open issues
+
+Good issues are labelled:
+- [help wanted](https://github.com/trustgraph-ai/trustgraph/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22help%20wanted%22)
+- [good first issue](https://github.com/trustgraph-ai/trustgraph/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)
+- [size: small](https://github.com/trustgraph-ai/trustgraph/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22size%3A%20small%22)
+
 ## Ontology service
 
 Currently, kg-extract-ontology loads the ontology and structures it for retrieval internally.  We could add an ontology service which detects when ontologies are loaded and structures for the ontology-retrieval processes which TrustGraph already has.
