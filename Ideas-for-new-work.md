@@ -9,10 +9,6 @@ Good issues are labelled:
 - [good first issue](https://github.com/trustgraph-ai/trustgraph/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)
 - [size: small](https://github.com/trustgraph-ai/trustgraph/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22size%3A%20small%22)
 
-## Ontology service
-
-Currently, kg-extract-ontology loads the ontology and structures it for retrieval internally.  We could add an ontology service which detects when ontologies are loaded and structures for the ontology-retrieval processes which TrustGraph already has.
-
 ## NLP to SPARQL query
 
 We have services which translate NLP questions to GraphQL queries for structured data.  There's a SPARQL query service, we could do the same thing for NLP question to SPARQL.
