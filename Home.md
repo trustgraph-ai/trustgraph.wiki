@@ -1,1 +1,4 @@
-Welcome to the trustgraph wiki!
+For documentation, see...
+
+https://docs.trustgraph.ai/
+
