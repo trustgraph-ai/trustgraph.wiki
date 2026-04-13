@@ -2,6 +2,10 @@
 
 Some ideas for new contributors to TrustGraph...
 
+- Documentation on contributing: https://docs.trustgraph.ai/contributing/
+- Please issue pull requests against the latest release branch `release/vX.Y`
+- Feel free to ask for any support you need to get started
+
 ## Open issues
 
 Good issues are labelled:
