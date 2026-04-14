@@ -1,10 +1,14 @@
 # Ideas for new features
 
-Some ideas for new contributors to TrustGraph...
+Some ideas for new contributors to TrustGraph.
+
+Before starting, essential reading...
 
 - Documentation on contributing: https://docs.trustgraph.ai/contributing/
 - Please issue pull requests against the latest release branch `release/vX.Y`
 - Feel free to ask for any support you need to get started
+
+Please note when you submit a PR, you will be asked to "sign" our contributor licence by commenting on the PR.  The contributor licence is documented here: https://docs.trustgraph.ai/contributing/contributing.html#contributor-license-agreement.  In proposing a CLA we are asking you to agree to licence your change to us - you retain the ownership of the copyright of your change.
 
 ## Open issues
 
