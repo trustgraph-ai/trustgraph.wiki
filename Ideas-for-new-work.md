@@ -43,27 +43,18 @@ Here are retrieval mechanisms worth considering, roughly ordered by how much the
 
 ### High Value                                                                                                                                                    
                                                                                                                                                                                    
-  1. Hybrid/Keyword Retrieval (BM25 + vector fusion) — Your document-RAG is purely semantic (embedding similarity). Adding a sparse/keyword retrieval path (BM25 or TF-IDF) and
-  fusing results (e.g. Reciprocal Rank Fusion) catches cases where exact terms matter — acronyms, error codes, product names, IDs — that embeddings notoriously fumble.            
-  2. Multi-hop Document-RAG — Your graph-RAG does multi-hop traversal but document-RAG is single-shot. An iterative retrieval where the LLM reads initial chunks, identifies what's
-   missing, and issues follow-up queries would handle questions that span multiple documents (e.g. "how does policy X interact with regulation Y?").                               
-  3. Summary/Hierarchical Retrieval — Index documents at multiple granularities: full-document summaries, section summaries, and chunks. Query the summary layer first to identify
-  relevant documents, then drill into chunks. This helps with broad questions ("what does this report conclude?") where individual chunks lack context.                            
+  1. ~~Hybrid/Keyword Retrieval (BM25 + vector fusion) — Your document-RAG is purely semantic (embedding similarity). Adding a sparse/keyword retrieval path (BM25 or TF-IDF) and fusing results (e.g. Reciprocal Rank Fusion) catches cases where exact terms matter — acronyms, error codes, product names, IDs — that embeddings notoriously fumble.~~  Mostly done.  Reciprocal Rank Fusion isn't implemented.
+  2. Multi-hop Document-RAG — Your graph-RAG does multi-hop traversal but document-RAG is single-shot. An iterative retrieval where the LLM reads initial chunks, identifies what's missing, and issues follow-up queries would handle questions that span multiple documents (e.g. "how does policy X interact with regulation Y?").
+  3. Summary/Hierarchical Retrieval — Index documents at multiple granularities: full-document summaries, section summaries, and chunks. Query the summary layer first to identify relevant documents, then drill into chunks. This helps with broad questions ("what does this report conclude?") where individual chunks lack context.                            
 
 ### Medium Value — Situationally useful
 
-  4. Temporal/Versioned Retrieval — If your knowledge base evolves over time, retrieval that is aware of document versions or timestamps could answer "what changed?" or "what was
-  the policy as of date X?" questions. Your provenance graph already tracks document lineage, so the foundation is partly there.                                                   
-  5. Table/Structured Data RAG — You have structured-query and row-embeddings as agent tools, but not as a standalone retrieval pathway. A dedicated table-RAG that can do
-  text-to-SQL/GraphQL over ingested tabular data (with schema-aware prompting) would be a strong addition for datasets with structured content.                                    
-  6. Cross-Collection/Federated Retrieval — Query across multiple collections simultaneously and merge results. Useful when a user's question touches knowledge from different
-  domains or tenants. Your collection-based isolation is good for security, but a controlled federation layer could add value.                                                     
+  4. Temporal/Versioned Retrieval — If your knowledge base evolves over time, retrieval that is aware of document versions or timestamps could answer "what changed?" or "what was the policy as of date X?" questions. Your provenance graph already tracks document lineage, so the foundation is partly there.                                                   
+  5. Table/Structured Data RAG — You have structured-query and row-embeddings as agent tools, but not as a standalone retrieval pathway. A dedicated table-RAG that can do text-to-SQL/GraphQL over ingested tabular data (with schema-aware prompting) would be a strong addition for datasets with structured content.                                    
+  6. Cross-Collection/Federated Retrieval — Query across multiple collections simultaneously and merge results. Useful when a user's question touches knowledge from different domains or tenants. Your collection-based isolation is good for security, but a controlled federation layer could add value.                                                     
 
 ### Lower Priority
                                           
-  7. Parent-Document Retrieval — When a chunk matches, return the full parent section or page rather than just the chunk. Simple to implement (your librarian already stores
-  provenance from chunk → page → document) and often gives the LLM better context.                                                                                                 
-  8. Hypothetical Document Embeddings (HyDE) — Instead of embedding the raw query, have the LLM generate a hypothetical answer, embed that, and search. Can improve recall for
-  questions phrased very differently from the source text. Easy to add as an alternative to your extract-concepts step.                                                            
-  9. Reranking Pass — After initial retrieval (any mechanism), run a cross-encoder reranker (e.g. Cohere Rerank, or a local model) before passing to the LLM. More accurate than
-  cosine similarity alone, and slots in cleanly between your retrieval and synthesis phases.                      
+  7. Parent-Document Retrieval — When a chunk matches, return the full parent section or page rather than just the chunk. Simple to implement (your librarian already stores provenance from chunk → page → document) and often gives the LLM better context.                                                                                                 
+  8. Hypothetical Document Embeddings (HyDE) — Instead of embedding the raw query, have the LLM generate a hypothetical answer, embed that, and search. Can improve recall for questions phrased very differently from the source text. Easy to add as an alternative to your extract-concepts step.                                       
+  9. Reranking Pass — After initial retrieval (any mechanism), run a cross-encoder reranker (e.g. Cohere Rerank, or a local model) before passing to the LLM. More accurate than cosine similarity alone, and slots in cleanly between your retrieval and synthesis phases.                      
